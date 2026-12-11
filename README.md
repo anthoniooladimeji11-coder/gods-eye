@@ -5,7 +5,9 @@
 <!-- Record a 15-second screen capture (globe → Strait of Hormuz → early-warning panel), save it as docs/demo.gif, and it shows here. -->
 ![PULSE demo](docs/demo.gif)
 
-**[▶ Deploy your own in one click](https://render.com/deploy?repo=https://github.com/anthoniooladimeji11-coder/pulse-health-radar)** · or run it locally in a minute (below)
+**[▶ Open the live map: pulse-jq5g.onrender.com](https://pulse-jq5g.onrender.com)** · no install, no sign-up (free hosting: if nobody has visited for a while, give it ~1 minute to wake up)
+
+[Deploy your own copy in one click](https://render.com/deploy?repo=https://github.com/anthoniooladimeji11-coder/pulse-health-radar)
 
 ---
 
