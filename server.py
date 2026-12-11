@@ -26,6 +26,7 @@ import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -107,6 +108,96 @@ def stale_ok(key, ttl, fn):
         if hit:
             return hit[1], f"stale: {type(e).__name__}"
         raise
+
+
+# Backup when OpenSky refuses this server (it blocks most cloud hosts): adsb.lol, queried
+# around busy regions and the map's hotspots (each query covers 250 nautical miles).
+ADSB_POINTS = [
+    (40.7, -74), (34, -118), (41.9, -87.7), (33.7, -84.4), (32.8, -97), (39.8, -104.7), (47.5, -122.3), (37.6, -122.4), (25.8, -80.3),
+    (29.9, -95.3), (42.4, -71), (38.9, -77), (36.1, -115.2), (37.24, -115.81), (45.5, -73.6), (43.7, -79.6), (49.2, -123.2), (19.4, -99.1),
+    (51.5, -0.4), (48.9, 2.5), (50.1, 8.6), (52.3, 4.8), (40.5, -3.6), (41.8, 12.3), (47.5, 11.5), (55.7, 12.6), (59.6, 17.9), (52.2, 21),
+    (41.3, 28.8), (38, 23.9), (55.8, 37.6), (25.3, 55.4), (26.5, 56.2), (24.5, 46.7), (30.6, 32.35), (31.9, 35), (35.7, 51.4), (12.6, 43.4),
+    (19.1, 72.9), (28.6, 77.1), (13, 77.7), (22.6, 88.4), (23.8, 90.4), (1.4, 103.9), (2.6, 101.3), (13.7, 100.7), (-6.1, 106.7), (14.5, 121),
+    (22.3, 114), (31.2, 121.5), (40, 116.6), (35.6, 139.8), (37.5, 126.9), (34.8, 135.4), (-33.9, 151.2), (-37.7, 144.8), (-31.9, 116),
+    (6.6, 3.3), (9, 7.3), (5.6, -0.2), (14.7, -17.4), (-1.3, 36.9), (9, 38.8), (-26.1, 28.2), (-33.9, 18.6), (30.1, 31.4), (33.4, -7.6),
+    (-4.3, 15.3), (0.3, 32.6), (-23.4, -46.5), (-22.8, -43.2), (-34.8, -58.5), (4.7, -74.1), (-12, -77.1), (9.1, -79.7), (-33.4, -70.8),
+]
+REG_CC = [("N", "United States"), ("C-", "Canada"), ("G-", "United Kingdom"), ("F-", "France"), ("D-", "Germany"), ("EC-", "Spain"), ("I-", "Italy"),
+          ("PH-", "Netherlands"), ("EI-", "Ireland"), ("HB-", "Switzerland"), ("OE-", "Austria"), ("SE-", "Sweden"), ("LN-", "Norway"), ("OH-", "Finland"),
+          ("OY-", "Denmark"), ("SP-", "Poland"), ("TC-", "Turkey"), ("SX-", "Greece"), ("RA-", "Russia"), ("A6-", "United Arab Emirates"), ("A7-", "Qatar"),
+          ("A9C-", "Bahrain"), ("HZ-", "Saudi Arabia"), ("EP-", "Iran"), ("4X-", "Israel"), ("SU-", "Egypt"), ("VT-", "India"), ("AP-", "Pakistan"),
+          ("S2-", "Bangladesh"), ("9V-", "Singapore"), ("9M-", "Malaysia"), ("HS-", "Thailand"), ("PK-", "Indonesia"), ("RP-", "Philippines"),
+          ("B-", "China"), ("JA", "Japan"), ("HL", "South Korea"), ("VH-", "Australia"), ("ZK-", "New Zealand"), ("5N-", "Nigeria"), ("9G-", "Ghana"),
+          ("5Y-", "Kenya"), ("ET-", "Ethiopia"), ("ZS-", "South Africa"), ("CN-", "Morocco"), ("PP-", "Brazil"), ("PR-", "Brazil"), ("PS-", "Brazil"),
+          ("PT-", "Brazil"), ("LV-", "Argentina"), ("CC-", "Chile"), ("HK-", "Colombia"), ("OB-", "Peru"), ("XA-", "Mexico"), ("HP-", "Panama"),
+          ("4R-", "Sri Lanka"), ("A4O-", "Oman"), ("9K-", "Kuwait"), ("YI-", "Iraq"), ("JY-", "Jordan"), ("OD-", "Lebanon"), ("ST-", "Sudan")]
+REG_CC.sort(key=lambda x: -len(x[0]))
+
+
+def _reg_country(r):
+    r = (r or "").upper()
+    for p, c in REG_CC:
+        if r.startswith(p) and (p != "N" or (len(r) > 1 and r[1].isdigit())):
+            return c
+    return ""
+
+
+_adsb = {"data": None, "thread": None}
+
+
+def _adsb_one(pt):
+    for wait in (0, 4, 10):
+        time.sleep(wait)
+        try:
+            req = urllib.request.Request(f"https://api.adsb.lol/v2/point/{pt[0]}/{pt[1]}/250", headers={"User-Agent": "PULSE-health-map/1.0"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read()).get("ac") or []
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                return []
+        except Exception:  # noqa: BLE001
+            return []
+    return []
+
+
+def _adsb_loop():
+    """adsb.lol allows about one request a second, so sweep the points slowly and keep the last full sweep."""
+    while True:
+        seen = {}
+        for pt in ADSB_POINTS:
+            for ac in _adsb_one(pt):
+                if ac.get("lat") is None or ac.get("lon") is None or ac.get("alt_baro") in (None, "ground"):
+                    continue
+                h = ac.get("hex", "").lstrip("~")
+                if not h or h in seen:
+                    continue
+                alt = ac.get("alt_geom") or ac.get("alt_baro") or 0
+                seen[h] = [h, (ac.get("flight") or "").strip(), _reg_country(ac.get("r")), round(ac["lat"], 3), round(ac["lon"], 3),
+                           round(alt * 0.3048), round((ac.get("gs") or 0) * 0.5144, 1), round(ac.get("track") or 0), ac.get("squawk") or "",
+                           round((ac.get("baro_rate") or 0) * 0.00508, 1)]
+            time.sleep(1.3)
+            if len(seen) > 300 and _adsb["data"] is None:  # first sweep: show something early
+                _adsb["data"] = _adsb_pack(seen)
+        if seen:
+            _adsb["data"] = _adsb_pack(seen)
+        time.sleep(120)
+
+
+def _adsb_pack(seen):
+    return {"time": int(time.time()), "fields": ["icao", "callsign", "country", "lat", "lng", "alt_m", "speed_ms", "heading", "squawk", "vrate_ms"],
+            "aircraft": list(seen.values()), "source": "adsb.lol (busy regions and hotspots)"}
+
+
+def flights_any():
+    try:
+        return flights()
+    except Exception:  # noqa: BLE001 - OpenSky blocks most cloud hosts
+        if _adsb["thread"] is None:
+            _adsb["thread"] = threading.Thread(target=_adsb_loop, daemon=True)
+            _adsb["thread"].start()
+        if _adsb["data"] is None:
+            raise RuntimeError("backup flight feed still starting")
+        return _adsb["data"]
 
 
 def flights():
@@ -1558,7 +1649,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(200, {"items": cached("news", 600, health_news)})
         if self.path == "/api/flights":
             try:
-                data, note = stale_ok("flights", 300, flights)
+                data, note = stale_ok("flights", 60 if _adsb["thread"] else 300, flights_any)
             except Exception as e:  # noqa: BLE001
                 return self.send_json(502, {"error": f"flight feed unavailable: {type(e).__name__}"})
             return self.send_json(200, {**data, "note": note})

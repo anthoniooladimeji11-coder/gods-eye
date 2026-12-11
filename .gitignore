@@ -4,6 +4,7 @@
 aisstream_key.txt
 # caches rebuilt at runtime
 *_cache.json
+!sats_cache.json
 __pycache__/
 .DS_Store
 .claude/
