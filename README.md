@@ -2,7 +2,9 @@
 
 **A live map of what threatens human health right now: outbreaks, early pandemic signals, strained hospitals, medicine shortages, disasters, heat and air pollution. Plus 34,000 live public cameras, flights, ships and satellites. All from free, public data.**
 
-![PULSE demo: globe, one tap to the Strait of Hormuz with live flights, Nipah early-warning alert, hospital strain](docs/demo.gif)
+![PULSE demo: live counts, live camera walls in the USA, Norway and London, flights over the Strait of Hormuz, Nipah early warning, hospital strain, Area 51](docs/demo.gif)
+
+🎬 [Watch the sharper video (MP4)](docs/demo.mp4)
 
 **[▶ Open the live map: pulse-jq5g.onrender.com](https://pulse-jq5g.onrender.com)** · no install, no sign-up (free hosting: if nobody has visited for a while, give it ~1 minute to wake up)
 
