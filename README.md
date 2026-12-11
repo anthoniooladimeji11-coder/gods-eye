@@ -5,7 +5,7 @@
 <!-- Record a 15-second screen capture (globe → Strait of Hormuz → early-warning panel), save it as docs/demo.gif, and it shows here. -->
 ![PULSE demo](docs/demo.gif)
 
-**[▶ Open the live map](https://YOUR-DEPLOYED-URL)** · no install, no sign-up
+**[▶ Deploy your own in one click](https://render.com/deploy?repo=https://github.com/anthoniooladimeji11-coder/pulse-health-radar)** · or run it locally in a minute (below)
 
 ---
 
@@ -29,8 +29,8 @@ Everything is labelled with its source and how fresh it is. Early-warning items 
 ## Run it yourself (1 minute)
 
 ```bash
-git clone https://github.com/YOUR-NAME/pulse.git
-cd pulse
+git clone https://github.com/anthoniooladimeji11-coder/pulse-health-radar.git
+cd pulse-health-radar
 pip install -r requirements.txt
 python3 server.py
 ```
@@ -41,7 +41,7 @@ For the HI assistant, paste a [Claude API key](https://console.anthropic.com) in
 
 ## Put it online
 
-**Render (easiest):** fork this repo → render.com → **New → Blueprint** → pick your fork. `render.yaml` sets everything up.
+**Render (easiest):** click [Deploy to Render](https://render.com/deploy?repo=https://github.com/anthoniooladimeji11-coder/pulse-health-radar), or on render.com choose **New → Blueprint** and pick this repo. `render.yaml` sets everything up.
 
 **Anywhere with Docker:**
 
