@@ -622,6 +622,28 @@ def satellites():
         disk = None
     if disk and time.time() - disk["fetched"] < 6 * 3600:
         return disk["satellites"]
+    if disk and not _sat_bg.get("busy"):
+        # Orbits stay usable for days: answer now with the saved copy and refresh in the background.
+        _sat_bg["busy"] = True
+
+        def bg():
+            try:
+                _fetch_sats()
+            except Exception:  # noqa: BLE001
+                pass
+            finally:
+                _sat_bg["busy"] = False
+        threading.Thread(target=bg, daemon=True).start()
+        return disk["satellites"]
+    if disk:
+        return disk["satellites"]
+    return _fetch_sats()
+
+
+_sat_bg = {}
+
+
+def _fetch_sats():
     try:
         sats = []
         for group, label in SAT_GROUPS:
@@ -630,8 +652,6 @@ def satellites():
                 if lines[i + 1].startswith("1 ") and lines[i + 2].startswith("2 "):
                     sats.append({"name": lines[i].strip(), "group": label, "l1": lines[i + 1], "l2": lines[i + 2]})
     except Exception:
-        if disk:  # orbits stay usable for days, so an older copy beats nothing
-            return disk["satellites"]
         raise
     SAT_FILE.write_text(json.dumps({"fetched": time.time(), "satellites": sats}))
     return sats
