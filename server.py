@@ -145,6 +145,13 @@ def _reg_country(r):
 _adsb = {"data": None, "thread": None}
 
 
+def _safe(fn):
+    try:
+        return fn()
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _adsb_one(pt):
     for wait in (0, 4, 10):
         time.sleep(wait)
@@ -190,8 +197,13 @@ def _adsb_pack(seen):
 
 def flights_any():
     try:
+        if time.time() - _adsb.get("opensky_failed", 0) < 1800:
+            raise RuntimeError("OpenSky refused recently")
         return flights()
     except Exception:  # noqa: BLE001 - OpenSky blocks most cloud hosts
+        _adsb.setdefault("opensky_failed", 0)
+        if time.time() - _adsb["opensky_failed"] >= 1800:
+            _adsb["opensky_failed"] = time.time()
         if _adsb["thread"] is None:
             _adsb["thread"] = threading.Thread(target=_adsb_loop, daemon=True)
             _adsb["thread"].start()
@@ -1869,5 +1881,7 @@ if __name__ == "__main__":
                 pass
             time.sleep(60)
     threading.Thread(target=_ship_watch, daemon=True).start()
+    if PUBLIC:  # warm the flight feed so the first visitor doesn't wait on OpenSky timing out
+        threading.Thread(target=_safe, args=(flights_any,), daemon=True).start()
     ThreadingHTTPServer.daemon_threads = True
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
