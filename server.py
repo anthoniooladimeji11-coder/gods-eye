@@ -1,4 +1,4 @@
-"""PULSE server.
+"""God’s Eye server.
 
 Serves the map from ./pulse, gathers the open data feeds (cached, so many
 visitors cost the upstream feeds no more than one), and relays the AI
@@ -70,7 +70,7 @@ def cached(key, ttl, fn):
 
 def http_get(url, timeout=15, plain=False):
     # Google News / YouTube need the consent cookie; other feeds (CelesTrak) reject it.
-    headers = {"User-Agent": "PULSE-health-map/1.0", "Digitraffic-User": "PULSE-health-map", "Accept-Encoding": "gzip"} if plain else {"User-Agent": UA, "Accept-Language": "en", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
+    headers = {"User-Agent": "GodsEye-health-map/1.0", "Digitraffic-User": "GodsEye-health-map", "Accept-Encoding": "gzip"} if plain else {"User-Agent": UA, "Accept-Language": "en", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         body = r.read()
@@ -156,7 +156,7 @@ def _adsb_one(pt):
     for wait in (0, 4, 10):
         time.sleep(wait)
         try:
-            req = urllib.request.Request(f"https://api.adsb.lol/v2/point/{pt[0]}/{pt[1]}/250", headers={"User-Agent": "PULSE-health-map/1.0"})
+            req = urllib.request.Request(f"https://api.adsb.lol/v2/point/{pt[0]}/{pt[1]}/250", headers={"User-Agent": "GodsEye-health-map/1.0"})
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read()).get("ac") or []
         except urllib.error.HTTPError as e:
@@ -410,7 +410,7 @@ EW_MYSTERY = [
     ("es", "MX:es-419", '"enfermedad misteriosa" OR "enfermedad desconocida" OR "muertes inexplicables" when:10d'),
     ("pt", "BR:pt-419", '"doença misteriosa" OR "doença desconhecida" OR "mortes inexplicadas" when:10d'),
 ]
-WIKI_UA = {"User-Agent": "PULSE-health-map/1.0 (local open-data health map)"}
+WIKI_UA = {"User-Agent": "GodsEye-health-map/1.0 (open-data health map)"}
 
 
 _wiki_sem = threading.Semaphore(1)
@@ -859,7 +859,7 @@ SITES_511 = [
 
 
 def http_post(url, body, headers, timeout=60):
-    req = urllib.request.Request(url, data=body.encode(), headers={"User-Agent": "Mozilla/5.0 PULSE-health-map", **headers})
+    req = urllib.request.Request(url, data=body.encode(), headers={"User-Agent": "Mozilla/5.0 GodsEye-health-map", **headers})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return _body(r)
 
@@ -882,7 +882,7 @@ def _retry(fn, tries=3):
 
 
 def _get511(host, path, timeout=60):
-    req = urllib.request.Request(f"https://{host}{path}", headers={"User-Agent": "Mozilla/5.0 PULSE-health-map", "Referer": f"https://{host}/", "Accept": "application/json"})
+    req = urllib.request.Request(f"https://{host}{path}", headers={"User-Agent": "Mozilla/5.0 GodsEye-health-map", "Referer": f"https://{host}/", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return _body(r)
 
@@ -1175,7 +1175,7 @@ def facilities(lat, lng, radius_km=25):
     for ep in OVERPASS + OVERPASS[:1]:  # main server, mirror, then main again
         try:
             d = json.loads(http_post(ep, "data=" + urllib.parse.quote(q), {"Content-Type": "application/x-www-form-urlencoded", "Accept": "*/*",
-                                                                          "User-Agent": "PULSE-health-map/1.0"}, timeout=100))
+                                                                          "User-Agent": "GodsEye-health-map/1.0"}, timeout=100))
             break
         except Exception as e:  # noqa: BLE001 - busy or down: try the next one
             last = e
@@ -1518,13 +1518,13 @@ def _ai_take(ip):
         return True
 MODEL = "claude-opus-5-5"
 
-SYSTEM = """You are HI, the assistant built into PULSE, a live 3D world health map.
+SYSTEM = """You are HI, the assistant built into God’s Eye, a live 3D world health map.
 You can see and drive the map through tools. Data on the map is live: WHO Disease Outbreak News (last 6 months), \
 Open-Meteo air quality (US AQI, PM2.5) and apparent temperature, USGS earthquakes M4.5+ from the past week, \
 hospitals, clinics, pharmacies and blood banks from OpenStreetMap, agency outbreak alerts (CDC travel notices, ECDC, Africa CDC, \
 Nigeria CDC situation reports), current disasters from GDACS (floods, cyclones, droughts, volcanoes, wildfires), NASA satellite fire \
 detections from the last 24 hours (smoke risk), World Bank country health statistics (child and maternal deaths, life expectancy, \
-vaccination, doctors, malaria, water, sanitation), a live rain radar on the 2D map, the PULSE Health Threat Index (0-100 per country, use get_threat_index; it is a screening score, not an official assessment) with printable daily and country briefs (open_brief), hospital capacity and strain (get_hospital_capacity: estimate, not live bed counts), pandemic early-warning signals (get_early_warning: unexplained-illness reports, search spikes, news surges; signals to verify, not confirmed outbreaks), medicine shortages, recalls and WHO falsified-medicine alerts (get_medicine_supply; coverage is the US, EU and UK regulators plus WHO alerts worldwide, so say when a country has no national shortage feed), outbreak import risk (get_import_risk: air links and live flights out of outbreak countries; connectivity, not confirmed cases), 7-day weather-based disease-risk forecasts (malaria and dengue mosquito conditions, heat illness, cholera, meningitis season; conditions not case counts), recent health news headlines (Google News), live TV news channels, \
+vaccination, doctors, malaria, water, sanitation), a live rain radar on the 2D map, the God’s Eye Health Threat Index (0-100 per country, use get_threat_index; it is a screening score, not an official assessment) with printable daily and country briefs (open_brief), hospital capacity and strain (get_hospital_capacity: estimate, not live bed counts), pandemic early-warning signals (get_early_warning: unexplained-illness reports, search spikes, news surges; signals to verify, not confirmed outbreaks), medicine shortages, recalls and WHO falsified-medicine alerts (get_medicine_supply; coverage is the US, EU and UK regulators plus WHO alerts worldwide, so say when a country has no national shortage feed), outbreak import risk (get_import_risk: air links and live flights out of outbreak countries; connectivity, not confirmed cases), 7-day weather-based disease-risk forecasts (malaria and dengue mosquito conditions, heat illness, cholera, meningitis season; conditions not case counts), recent health news headlines (Google News), live TV news channels, \
 tracked satellites (CelesTrak; weather and earth-observation satellites such as Sentinel-5P, which measures air pollution) \
 live flights (OpenSky ADS-B; squawk 7700 means an in-flight emergency) \
 live ships from AIS (Digitraffic, Baltic Sea only; there is no free worldwide ship feed, so say so if asked about other seas), \
@@ -1579,7 +1579,7 @@ TOOLS = [
         "lat": {"type": "number"}, "lng": {"type": "number"}}),
     tool("show_flight", "Open the flight card for one aircraft in the air (by callsign like BAW117 or flight number like BA117, or ICAO hex), zoom to it, draw its route and optionally follow it. Returns airline, route, aircraft type, altitude, speed and progress.", {
         "query": {"type": "string"}, "follow": {"type": ["boolean", "null"]}}),
-    tool("get_threat_index", "PULSE Health Threat Index: a 0-100 screening score per country combining outbreaks (WHO, CDC, ECDC, Africa CDC, NCDC), vulnerability (World Bank), disasters (GDACS, quakes), environment (air, heat, fires) and the 7-day weather-driven disease outlook. Give a country for its score, components, drivers and evidence, or none for the top-ranked countries. Shades the map.", {
+    tool("get_threat_index", "God’s Eye Health Threat Index: a 0-100 screening score per country combining outbreaks (WHO, CDC, ECDC, Africa CDC, NCDC), vulnerability (World Bank), disasters (GDACS, quakes), environment (air, heat, fires) and the 7-day weather-driven disease outlook. Give a country for its score, components, drivers and evidence, or none for the top-ranked countries. Shades the map.", {
         "country": {"type": ["string", "null"]}, "top": {"type": ["integer", "null"]}}),
     tool("get_import_risk", "Outbreak import risk: which countries are most connected by air to countries with active outbreaks right now, from the airline route network plus live flights currently leaving outbreak countries. Give a country to see how exposed it is (which outbreak countries feed it, routes, flights in the air), or a source outbreak country to see where its flights go. Draws the links on the map.", {
         "country": {"type": ["string", "null"]}, "top": {"type": ["integer", "null"]}}),
@@ -1589,7 +1589,7 @@ TOOLS = [
         "country": {"type": ["string", "null"]}, "top": {"type": ["integer", "null"]}}),
     tool("get_early_warning", "Pandemic early warning: open signals that often move before official outbreak reports. Reports of unexplained illness or deaths in the news (English, French, Spanish, Portuguese) with the countries named, spikes in Wikipedia searches for about 30 dangerous diseases versus their 30-day baseline, and surges in news about each disease, combined with recent WHO and agency reports into a watchlist. Give a disease or country to focus, or neither for the overview. Signals, not confirmed outbreaks.", {
         "disease": {"type": ["string", "null"]}, "country": {"type": ["string", "null"]}}),
-    tool("open_brief", "Open the printable PULSE health intelligence brief on screen (global daily brief, or a country brief) so the user can read it and save it as PDF.", {
+    tool("open_brief", "Open the printable God’s Eye health intelligence brief on screen (global daily brief, or a country brief) so the user can read it and save it as PDF.", {
         "country": {"type": ["string", "null"]}}),
     tool("show_satellite", "Open the satellite card (space stations, weather and earth-observation satellites, e.g. ISS, SENTINEL-5P, NOAA 20) by name or NORAD number, zoom to it, draw its orbit, and say when it next passes over the pinned place. Optionally follow it.", {
         "query": {"type": "string"}, "follow": {"type": ["boolean", "null"]}}),
@@ -1872,7 +1872,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"PULSE running at http://{'localhost' if HOST == '127.0.0.1' else HOST}:{PORT}" + (" (public mode)" if PUBLIC else ""))
+    print(f"God’s Eye running at http://{'localhost' if HOST == '127.0.0.1' else HOST}:{PORT}" + (" (public mode)" if PUBLIC else ""))
     def _ship_watch():  # keep ship trails growing even when no page is open
         while True:
             try:

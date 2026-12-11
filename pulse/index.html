@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULSE — Open Source Health Intelligence</title>
+<title>GOD’S EYE — Open Source Health Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'><circle cx='20' cy='20' r='18' fill='none' stroke='%23d4a94a' stroke-width='1.4'/><path d='M5 20C10 12 15 9.5 20 9.5S30 12 35 20C30 28 25 30.5 20 30.5S10 28 5 20z' fill='rgba(212,169,74,.12)' stroke='%23d4a94a' stroke-width='1.4' stroke-linejoin='round'/><circle cx='20' cy='20' r='6.5' fill='%230b0d10' stroke='%23d4a94a' stroke-width='1.2'/><path d='M18.6 16h2.8v2.6H24v2.8h-2.6V24h-2.8v-2.6H16v-2.8h2.6z' fill='%23ef4444'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +24,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 .hud{position:fixed;z-index:5}
 /* top bar */
 #brand{top:16px;left:58px;display:flex;gap:14px;align-items:center}
-#brand .t{font-weight:800;font-size:20px;letter-spacing:.55em;color:var(--gold)}
+#brand .t{font-weight:800;font-size:20px;letter-spacing:.3em;white-space:nowrap;color:var(--gold)}
 #brand .s{font-size:10px;letter-spacing:.3em;color:var(--gold);opacity:.85}
 #tag{top:62px;left:58px;font-size:9px;letter-spacing:.35em;color:#374151;white-space:nowrap}
 #status{top:22px;right:20px;display:flex;gap:16px;align-items:center;font-size:11px;letter-spacing:.08em;color:var(--dim)}
@@ -199,8 +200,8 @@ h4.sh{font-size:10px;letter-spacing:.12em;color:var(--gold);margin:12px 0 6px;fo
 <div id="map2d" aria-label="2D map"></div>
 
 <div id="brand" class="hud">
- <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#d4a94a" stroke-width="1.4"/><path d="M15 9h10v6h6v10h-6v6H15v-6H9V15h6z" fill="rgba(212,169,74,.12)" stroke="#d4a94a" stroke-width="1.2"/><path d="M8 21h7l2-4 3 8 2-5 1 1h9" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
- <div><div class="t">PULSE</div><div class="s">OPEN SOURCE HEALTH INTELLIGENCE</div></div>
+ <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#d4a94a" stroke-width="1.4"/><path d="M5 20C10 12 15 9.5 20 9.5S30 12 35 20C30 28 25 30.5 20 30.5S10 28 5 20z" fill="rgba(212,169,74,.12)" stroke="#d4a94a" stroke-width="1.4" stroke-linejoin="round"/><circle cx="20" cy="20" r="6.5" fill="#0b0d10" stroke="#d4a94a" stroke-width="1.2"/><path d="M18.6 16h2.8v2.6H24v2.8h-2.6V24h-2.8v-2.6H16v-2.8h2.6z" fill="#ef4444"/></svg>
+ <div><div class="t">GOD’S EYE</div><div class="s">OPEN SOURCE HEALTH INTELLIGENCE</div></div>
 </div>
 <div id="tag" class="hud">REAL-TIME GLOBAL HEALTH MONITORING · OUTBREAKS · AIR QUALITY · HEAT · HOSPITALS · EARTHQUAKES · NEWS · LIVE TV</div>
 <div id="status" class="hud">
@@ -918,7 +919,7 @@ async function placeRisk(lat,lng,countryAtlas){
  const summary={next_7_days:{avg_temp_c:T,rain_mm:P7,humidity_pct:RH,hottest_feels_like_c:AT,wettest_day_mm:wet,max_dust_ugm3:dust},risk_levels:Object.fromEntries(risks.map(([n,b,names])=>[n,names[b]||'n/a'])),note:'Weather-based conditions that favour disease, not case predictions.'};
  return{html,summary}}
 
-// ---------- Health Threat Index: one 0–100 screening score per country from every PULSE feed ----------
+// ---------- Health Threat Index: one 0–100 screening score per country from every God’s Eye feed ----------
 const TLEVELS=[[65,'SEVERE','#ef4444'],[50,'HIGH','#f97316'],[35,'ELEVATED','#facc15'],[20,'GUARDED','#a3e635'],[0,'LOW','#22c55e']];
 const TLEV=v=>{const l=TLEVELS.find(([lo])=>v>=lo);return[l[1],l[2]]};
 const TW={O:30,D:15,E:15,F:10,V:30},TNAME={O:'Outbreaks',D:'Disasters',E:'Environment',F:'7-day outlook',V:'Vulnerability'};
@@ -1104,7 +1105,7 @@ function medCountryHTML(n){if(!MED)return '';const w=MED.who.filter(a=>a.countri
  if(n==='United States of America')lines.push(`<li>FDA: <b>${MED.fdaS.length}</b> medicines in shortage (${MED.unavail.length} partly unavailable); <b>${MED.classI.length}</b> Class I drug recalls in 120 days.</li>`);
  if(EU27.has(n))lines.push(`<li>EMA (EU-wide): <b>${MED.emaOn.length}</b> ongoing shortages of centrally authorised medicines; national shortages are listed by the ${esc(n)} medicines agency.</li>`);
  if(n==='United Kingdom')lines.push(`<li>MHRA: <b>${MED.mhra.filter(m=>daysAgo(m.date)<=30).length}</b> medicine recalls or defect notices in 30 days, latest: ${esc(MED.mhra[0]?.title||'—')}.</li>`);
- if(!lines.length)lines.push(`<li>No WHO medical product alerts name ${esc(n)} in the recent alerts, and PULSE has no open national shortage feed for it. No data is not the same as no shortage.</li>`);
+ if(!lines.length)lines.push(`<li>No WHO medical product alerts name ${esc(n)} in the recent alerts, and God’s Eye has no open national shortage feed for it. No data is not the same as no shortage.</li>`);
  return `<h2>Medicines: shortages, recalls & falsified products</h2><ul>${lines.join('')}</ul>`}
 function medTool({query,country}){const q=String(query||'').toLowerCase().trim();let cn=null;
  if(country){const p=placesIn(String(country));cn=p.length?p[0][0]:(S.features.find(f=>f.properties.name.toLowerCase()===String(country).toLowerCase())?.properties.name||String(country))}
@@ -1121,7 +1122,7 @@ function medTool({query,country}){const q=String(query||'').toLowerCase().trim()
   if(cn==='United States of America'){nat=true;Object.assign(r,{us_shortage_count:MED.fdaS.length,partly_unavailable:MED.unavail.slice(0,20).map(us),class_I_recalls_120d:MED.classI.slice(0,12).map(rc)})}
   if(EU27.has(cn)){nat=true;r.eu_ongoing_shortages=MED.emaOn.map(eu);r.eu_note='EMA covers EU-level shortages of centrally authorised medicines only; national shortages are on the national agency site.'}
   if(cn==='United Kingdom'){nat=true;r.uk_recalls=MED.mhra.slice(0,12).map(uk)}
-  if(!nat)r.national_shortage_feed='none available in PULSE for this country';return r}
+  if(!nat)r.national_shortage_feed='none available in God’s Eye for this country';return r}
  return{note,who_alerts_12_months:MED.who.filter(a=>a.age<=365).map(wa),us:{shortages:MED.fdaS.length,partly_unavailable:MED.unavail.slice(0,15).map(s=>s.name),class_I_recalls_120d:MED.classI.slice(0,10).map(rc)},
   eu:{ongoing:MED.emaOn.map(e=>`${e.name} (${e.inn})`)},uk:{recalls_30d:MED.mhra.filter(x=>daysAgo(x.date)<=30).map(uk)}}}
 
@@ -1192,7 +1193,7 @@ function capPanelHTML(){if(!S.hstat)return '<p class="empty">Loading World Bank 
  <table class="rt"><tr><th>#</th><th>COUNTRY</th><th>STRAIN</th><th title="hospital beds per 1,000">BEDS</th><th title="doctors per 1,000">DOCS</th><th title="nurses & midwives per 1,000">NURSES</th></tr>
  ${list.slice(0,40).map((r,i)=>`<tr class="c" data-cap="${esc(r.name)}"><td>${i+1}</td><td>${esc(r.name)}</td><td><span class="lv" style="background:${SLEV(r.strain)[1]}">${r.strain}</span></td><td>${capFmt(r.v.beds)}</td><td>${capFmt(r.v.doc)}</td><td>${capFmt(r.v.nurse)}</td></tr>
  ${capOpen===r.name?`<tr><td></td><td colspan="5" class="mt">${SLEV(r.strain)[0]} · facing: ${r.reasons.map(esc).join('; ')||'no major current threat'}<br>Health spending ${capFmt(r.v.spend,'spend')} per person · capacity better than ${r.cap}% of countries · current load ${r.load}/100<br><span style="color:#9ca3af">Data years: ${CAPK.filter(k=>r.v[k]).map(k=>S.hstat.indicators[k].label.split(' ')[0]+' '+r.v[k][1]).join(', ')}</span><br><button class="kc" data-capgo="${esc(r.name)}">FLY THERE + SHOW HOSPITALS</button> <button class="kc" data-capbrief="${esc(r.name)}">📄 COUNTRY BRIEF</button></td></tr>`:''}`).join('')}</table>
- <p class="src">SOURCES: WORLD BANK WDI (SH.MED.BEDS.ZS, SH.MED.PHYS.ZS, SH.MED.NUMW.P3, SH.XPD.CHEX.PC.CD) · PULSE THREAT INDEX · HOSPITAL LOCATIONS: OPENSTREETMAP</p>`}
+ <p class="src">SOURCES: WORLD BANK WDI (SH.MED.BEDS.ZS, SH.MED.PHYS.ZS, SH.MED.NUMW.P3, SH.XPD.CHEX.PC.CD) · GOD’S EYE THREAT INDEX · HOSPITAL LOCATIONS: OPENSTREETMAP</p>`}
 function capPanelBind(B){B.querySelectorAll('[data-creg2]').forEach(b=>b.onclick=()=>{capRegion=b.dataset.creg2;drawPanel()});
  const bb=$('capBeds');if(!bb)return;bb.onclick=()=>{const on=!L.hs_beds;Object.keys(L).forEach(o=>{if(o.startsWith('hs_'))L[o]=false});L.hs_beds=on;apply();drawPanel()};
  $('capHosp').onclick=()=>{L.hospitals=!L.hospitals;apply();drawPanel()};
@@ -1223,7 +1224,7 @@ function briefGlobal(){const T=THR,top=T.list.slice(0,12),wk=7*864e5,now=Date.no
   who30.length?`<b>${who30.length} WHO outbreak report${who30.length>1?'s':''} in the last 30 days</b>, most recently ${esc(who30[0].short||who30[0].disease)} (${dt(who30[0].date)}).`:'No new WHO outbreak reports in the last 30 days.',
   disBig.length?`<b>${disBig.length} orange/red disaster alert${disBig.length>1?'s':''}</b> active (GDACS), including ${esc((DIS[disBig[0].type]||DIS.OT).name.toLowerCase())} — ${esc(disBig[0].title.slice(0,90))}.`:'No orange or red disaster alerts active.',
   air[0]?`Worst air: <b>${esc(air[0].name)}</b> (AQI ${air[0].aqi}). Hottest: <b>${esc(heat[0]?.name||'')}</b> (feels ${heat[0]?Math.round(heat[0].feels):'?'}°C).`:''].filter(Boolean);
- return `<h1>PULSE · Daily Health Intelligence Brief</h1><div class="meta">${new Date().toUTCString().replace(' GMT',' UTC').toUpperCase()} · GLOBAL · AUTO-GENERATED FROM OPEN DATA</div>
+ return `<h1>GOD’S EYE · Daily Health Intelligence Brief</h1><div class="meta">${new Date().toUTCString().replace(' GMT',' UTC').toUpperCase()} · GLOBAL · AUTO-GENERATED FROM OPEN DATA</div>
  <h2>Bottom line</h2><div class="blu"><ul>${bl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <h2>1. Highest-threat countries</h2><table><tr><th>#</th><th>COUNTRY</th><th>INDEX</th><th>MAIN DRIVERS</th></tr>${top.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${BL(r.score)}</td><td>${esc(r.reasons.slice(0,3).map(x=>x.txt).join('; ')||'baseline vulnerability')}</td></tr>`).join('')}</table>
  <h2>2. Outbreaks</h2>${who30.length?`<p><b>WHO Disease Outbreak News (30 days)</b></p><ul>${who30.slice(0,10).map(d=>`<li>${dt(d.date)} · <a href="${esc(d.url)}">${esc(d.title)}</a></li>`).join('')}</ul>`:'<p>No WHO reports in the last 30 days.</p>'}
@@ -1253,11 +1254,11 @@ function briefCountry(n){const r=THR.by.get(n);if(!r)return '<h1>No data</h1>';c
   ${r.fc?`<li>Malaria conditions: ${RISKL.rk_mal.names[Math.round(r.fc.mal)]} · Dengue: ${RISKL.rk_den.names[Math.round(r.fc.den)]} · Heat: ${RISKL.rk_heat.names[Math.round(r.fc.heat)]}${r.fc.men?` · Meningitis season: ${RISKL.rk_men.names[Math.round(r.fc.men)]||'—'}`:''}</li>`:''}</ul>
  ${hs?`<h2>Health system & population (World Bank, latest year)</h2><table>${Object.entries(hs.v).map(([k,[v,y]])=>`<tr><td>${esc(S.hstat.indicators[k].label)}</td><td><b>${v.toLocaleString()}</b> ${esc(S.hstat.indicators[k].unit)}</td><td>${y}</td></tr>`).join('')}</table>`:''}
  ${briefFoot()}`}
-const briefFoot=()=>`<div class="src"><b>Method.</b> The Health Threat Index is a 0–100 screening score computed by PULSE from open data: outbreaks (WHO Disease Outbreak News, CDC, ECDC, Africa CDC, NCDC; newer reports weigh more) 30%, vulnerability (World Bank: child and maternal mortality, life expectancy, doctors, DTP3 vaccination, water, sanitation; percentile ranks) 30%, disasters (GDACS, USGS M6+) 15%, environment (Open-Meteo air quality and heat, NASA FIRMS fires) 15%, 7-day weather-driven disease conditions 10%; missing parts are left out and the rest re-weighted, and the total rises with active hazards. It is a prioritisation aid, not an official risk assessment; coverage of agency feeds is uneven (strongest for Africa, Europe and US travel notices). Generated ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC.</div>`;
+const briefFoot=()=>`<div class="src"><b>Method.</b> The Health Threat Index is a 0–100 screening score computed by God’s Eye from open data: outbreaks (WHO Disease Outbreak News, CDC, ECDC, Africa CDC, NCDC; newer reports weigh more) 30%, vulnerability (World Bank: child and maternal mortality, life expectancy, doctors, DTP3 vaccination, water, sanitation; percentile ranks) 30%, disasters (GDACS, USGS M6+) 15%, environment (Open-Meteo air quality and heat, NASA FIRMS fires) 15%, 7-day weather-driven disease conditions 10%; missing parts are left out and the rest re-weighted, and the total rises with active hazards. It is a prioritisation aid, not an official risk assessment; coverage of agency feeds is uneven (strongest for Africa, Europe and US travel notices). Generated ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC.</div>`;
 let briefFor=null;
 function openBrief(country){if(!EW||EW.pending)ewSoon(()=>{if($('brief').classList.contains('open')&&!briefFor)$('bdoc').innerHTML=`<div class="pg">${briefGlobal()}</div>`});if(!MED)medSoon(()=>{if($('brief').classList.contains('open'))$('bdoc').innerHTML=`<div class="pg">${briefFor?briefCountry(briefFor):briefGlobal()}</div>`});if(!country&&!IMP)impSoon(()=>{if($('brief').classList.contains('open')&&!briefFor)$('bdoc').innerHTML=`<div class="pg">${briefGlobal()}</div>`});threatSoon(()=>{briefFor=country;$('bdoc').innerHTML=`<div class="pg">${country?briefCountry(country):briefGlobal()}</div>`;$('brief').classList.add('open');$('bdoc').scrollTop=0;
- document.title=country?`PULSE brief · ${country}`:`PULSE daily health brief · ${new Date().toISOString().slice(0,10)}`})}
-function closeBrief(){$('brief').classList.remove('open');document.title='PULSE — Open Source Health Intelligence'}
+ document.title=country?`GOD’S EYE brief · ${country}`:`GOD’S EYE daily health brief · ${new Date().toISOString().slice(0,10)}`})}
+function closeBrief(){$('brief').classList.remove('open');document.title='GOD’S EYE — Open Source Health Intelligence'}
 $('bClose').onclick=closeBrief;$('bPrint').onclick=()=>window.print();
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bdoc').innerText);toast('Brief copied — paste it into an email or document')}catch{toast('Copy not allowed here — use Print / Save PDF')}};
 $('bHI').onclick=()=>{closeBrief();hiBrief(briefFor)};
@@ -1282,7 +1283,7 @@ function checkWatch(baseline){if(!WATCH.length)return;const fresh=[];
  WATCH.forEach(w=>watchEvents(w).forEach(e=>{if(!SEEN.has(e.id)){SEEN.add(e.id);if(!baseline&&!w.base)fresh.push(e)}}));
  WATCH.forEach(w=>delete w.base);saveWatch();
  fresh.slice(0,5).forEach(e=>{S.watchLog=[{...e,t:Date.now()},...(S.watchLog||[])].slice(0,50);toast(`👁 ${e.place.toUpperCase()}: ${e.title}`);
-  if(window.Notification&&Notification.permission==='granted')try{new Notification('PULSE · '+e.place,{body:e.title})}catch{}});
+  if(window.Notification&&Notification.permission==='granted')try{new Notification('GOD’S EYE · '+e.place,{body:e.title})}catch{}});
  if(fresh.length){ticker();if(panel==='alerts')drawPanel()}}
 function toggleWatch(name,lat,lng,country){const i=WATCH.findIndex(w=>w.name===name);
  if(i>=0)WATCH.splice(i,1);else{WATCH.push({name,lat,lng,country,km:300,base:1});if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}
@@ -1404,7 +1405,7 @@ function shipCard(){const sh=S.selS,C=$('fcard');if(!sh){C.style.display='none';
   <div class="sdst"><small>DESTINATION</small><b>→ ${esc(prettyDest(I.destination||sh.dest)||'not given')}</b><em>${I.eta?'ETA '+esc(I.eta):''}</em></div>
   <div class="fg"><div><small>SPEED</small>${sh.sog.toFixed(1)} kn<em>${(sh.sog*1.852).toFixed(1)} km/h</em></div><div><small>COURSE</small>${sh.cog}° ${compass(sh.cog)}<em>heading ${sh.hdg}°</em></div>
    <div><small>SIZE</small>${I.length_m?I.length_m+' × '+I.beam_m+' m':'—'}<em>${I.draught_m?'draught '+I.draught_m+' m':''}</em></div><div><small>IDENTITY</small>${I.call_sign?esc(I.call_sign):'—'}<em>${I.imo?'IMO '+I.imo+' · ':''}MMSI ${sh.mmsi}</em></div></div>
-  <div class="fsub" style="margin-top:8px">${trH?`Gold line: where it has sailed in the last ${trH<1?Math.round(trH*60)+' min':trH.toFixed(1)+' h'}.`:'Track builds up while PULSE runs (the feed gives only the latest position).'}${mv?' Dashed: where it will be in 30 min at this speed.':''}</div>
+  <div class="fsub" style="margin-top:8px">${trH?`Gold line: where it has sailed in the last ${trH<1?Math.round(trH*60)+' min':trH.toFixed(1)+' h'}.`:'Track builds up while God’s Eye runs (the feed gives only the latest position).'}${mv?' Dashed: where it will be in 30 min at this speed.':''}</div>
   <div class="k" style="gap:6px;margin-top:8px"><button class="kc ${S.follow?'on':''}" id="fFollow">${S.follow?'◉ FOLLOWING':'◎ FOLLOW SHIP'}</button><button class="kc" id="fZoom">ZOOM TO</button><a class="kc" href="https://www.vesselfinder.com/vessels/details/${I.imo||sh.mmsi}" target="_blank" rel="noopener">PHOTOS ↗</a><a class="kc" href="https://www.marinetraffic.com/en/ais/details/ships/mmsi:${sh.mmsi}" target="_blank" rel="noopener">MARINETRAFFIC ↗</a></div>
   <p class="src" style="padding:6px 0 0">AIS FROM FINTRAFFIC DIGITRAFFIC (BALTIC SEA ONLY) · POSITION ESTIMATED BETWEEN 1-MIN UPDATES · FLAG FROM MMSI COUNTRY CODE</p>`;
  C.style.display='block';$('fClose').onclick=closeFlight;$('fZoom').onclick=()=>fly(sh.lat,sh.lng,0.06,1000);
@@ -1485,7 +1486,7 @@ function drawPanel(){
   const list=A.filter(a=>alertF==='ALL'||a.type===alertF).sort((a,b)=>b.t-a.t);
   B.innerHTML=`<div class="kv"><div><b style="color:var(--red)">${n('OUTBREAK')}</b><small>OUTBREAK</small></div><div><b style="color:#a855f7">${n('AIR')}</b><small>BAD AIR</small></div><div><b style="color:var(--orange)">${n('HEAT')+n('QUAKE')}</b><small>HEAT+QUAKE</small></div></div>
   <div class="k">${types.map(t=>`<button class="kc ${t===alertF?'on':''}" data-f="${t}">${t} ${n(t)}</button>`).join('')}</div>
-  ${WATCH.length?`<div class="blk"><h4>WATCHING <span>${WATCH.length}</span></h4><div class="k">${WATCH.map((w,i)=>`<button class="kc on" data-uw="${i}" title="Stop watching">👁 ${esc(w.name.toUpperCase())} ✕</button>`).join('')}</div><p class="src" style="padding:4px 0 0">NEW EARTHQUAKES, DISASTERS, FIRES, BAD AIR AND OUTBREAK REPORTS NEAR THESE PLACES POP UP HERE${window.Notification&&Notification.permission==='granted'?' AND AS MAC NOTIFICATIONS':''} WHILE PULSE IS OPEN.</p></div>`:'<p class="src" style="padding:0 0 8px">TIP: CLICK A PLACE, THEN “👁 WATCH THIS PLACE” IN ITS BRIEFING TO GET ALERTS FOR IT.</p>'}
+  ${WATCH.length?`<div class="blk"><h4>WATCHING <span>${WATCH.length}</span></h4><div class="k">${WATCH.map((w,i)=>`<button class="kc on" data-uw="${i}" title="Stop watching">👁 ${esc(w.name.toUpperCase())} ✕</button>`).join('')}</div><p class="src" style="padding:4px 0 0">NEW EARTHQUAKES, DISASTERS, FIRES, BAD AIR AND OUTBREAK REPORTS NEAR THESE PLACES POP UP HERE${window.Notification&&Notification.permission==='granted'?' AND AS MAC NOTIFICATIONS':''} WHILE God’s Eye IS OPEN.</p></div>`:'<p class="src" style="padding:0 0 8px">TIP: CLICK A PLACE, THEN “👁 WATCH THIS PLACE” IN ITS BRIEFING TO GET ALERTS FOR IT.</p>'}
   <div id="alist"></div>`;
   B.querySelectorAll('[data-uw]').forEach(b=>b.onclick=()=>{WATCH.splice(+b.dataset.uw,1);saveWatch();drawPanel()});
   B.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{alertF=b.dataset.f;drawPanel()});
@@ -1511,7 +1512,7 @@ function drawPanel(){
   B.innerHTML=tv+`<div class="kv"><div><b style="color:#ef4444">${cnt('SEVERE')}</b><small>SEVERE</small></div><div><b style="color:#f97316">${cnt('HIGH')}</b><small>HIGH</small></div><div><b style="color:#facc15">${cnt('ELEVATED')}</b><small>ELEVATED</small></div></div>
   <div class="k"><button class="kc on" id="tBrief">📄 DAILY BRIEF</button><button class="kc ${L.hs_threat?'on':''}" id="tShade">${L.hs_threat?'✓ MAP SHADED':'SHADE MAP'}</button><button class="kc" id="tHI">✨ HI ANALYST BRIEF</button></div>
   <div class="k">${['ALL','AFRICA','REST OF WORLD'].map(r=>`<button class="kc ${threatRegion===r?'on':''}" data-tr="${r}">${r}</button>`).join('')}</div>
-  <p class="src" style="padding:2px 0 8px">0–100 SCREENING SCORE BUILT FROM PULSE'S OPEN FEEDS · ${ago(THR.at).toUpperCase()} · NOT AN OFFICIAL RISK ASSESSMENT · TAP A COUNTRY FOR WHY</p>
+  <p class="src" style="padding:2px 0 8px">0–100 SCREENING SCORE BUILT FROM GOD’S EYE OPEN FEEDS · ${ago(THR.at).toUpperCase()} · NOT AN OFFICIAL RISK ASSESSMENT · TAP A COUNTRY FOR WHY</p>
   <div id="tlist">${list.slice(0,60).map((r,i)=>{const [lv,c]=[TLEV(r.score)[0],TLEV(r.score)[1]];return `<div class="trow al" data-tc="${esc(r.name)}"><i style="background:${c}"></i><div class="tt" style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><span>${i+1}. ${esc(r.name)}</span><b style="color:${c}">${r.score} <small style="font-size:9px">${lv}</small></b></div>
    <div class="tbar"><i style="width:${r.score}%;background:${c}"></i></div><div class="mt">${esc(r.reasons.slice(0,2).map(x=>x.txt).join(' · ')||'No active signals; score driven by baseline vulnerability')}</div>${threatOpen===r.name?threatDetail(r):''}</div></div>`}).join('')}</div>`;
   $('tBrief').onclick=()=>openBrief(null);$('tShade').onclick=()=>{const on=!L.hs_threat;Object.keys(L).forEach(o=>{if(o.startsWith('hs_'))L[o]=false});L.hs_threat=on;apply();drawPanel()};
@@ -1540,7 +1541,7 @@ function drawPanel(){
   <div class="src" style="padding:0 0 8px">EVERY HEADLINE LINKS TO ITS ORIGINAL PUBLISHER · CHECK WHO / NCDC FOR OFFICIAL FIGURES</div><div id="nlist"></div>`;
   B.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newsF=b.dataset.n;drawPanel()});
   const NL=$('nlist');
-  if(!S.news.length)NL.innerHTML='<p class="empty">News feed unavailable. It needs the PULSE server (python3 server.py).</p>';else if(!list.length)NL.innerHTML='<p class="empty">No headlines for this filter.</p>';
+  if(!S.news.length)NL.innerHTML='<p class="empty">News feed unavailable. It needs the God’s Eye server (python3 server.py).</p>';else if(!list.length)NL.innerHTML='<p class="empty">No headlines for this filter.</p>';
   list.slice(0,60).forEach(n=>{const d=document.createElement('div');d.className='al';d.innerHTML=`<i style="background:#22d3ee"></i><div class="tt"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="mt">${esc(n.source)} · ${esc(ago(n.t))}${n.atlas.length?' · '+esc(n.atlas.join(', ')):''} · ${esc(n.scope)}</div></div>`;
    d.onclick=e=>{if(e.target.tagName!=='A'&&n.places[0]){L.spin=false;ctl.autoRotate=false;fly(n.places[0][1],n.places[0][2],1.3,1200)}};NL.appendChild(d)});
  }else if(panel==='cam'){
@@ -1565,7 +1566,7 @@ function drawPanel(){
  }else if(panel==='tv'){
   $('sideTitle').textContent='LIVE TV';
   const ch=S.tv.filter(c=>c.video);
-  if(!S.tv.length){B.innerHTML='<p class="empty">Loading channels… (needs the PULSE server)</p>';loadTV().then(()=>panel==='tv'&&drawPanel()).catch(()=>{B.innerHTML='<p class="empty">Live TV unavailable. Start PULSE with python3 server.py.</p>'});return}
+  if(!S.tv.length){B.innerHTML='<p class="empty">Loading channels… (needs the God’s Eye server)</p>';loadTV().then(()=>panel==='tv'&&drawPanel()).catch(()=>{B.innerHTML='<p class="empty">Live TV unavailable. Start God’s Eye with python3 server.py.</p>'});return}
   const emb=(v,m)=>`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&mute=${m}&playsinline=1&rel=0`;
   const cur=ch[tvOn]||ch[0];
   B.innerHTML=`<div class="k"><button class="kc ${tvWall?'':'on'}" data-w="0">SINGLE</button><button class="kc ${tvWall?'on':''}" data-w="1">WALL · ${ch.length}</button></div>`+
@@ -1675,10 +1676,10 @@ function add(cls,html){if(log.querySelector('.hello'))log.innerHTML='';const d=d
 async function drawKey(){
  const K=AS.querySelector('#askey');let st=null;
  try{const r=await fetch('/api/status');if(r.ok)st=await r.json()}catch(e){}
- if(!st){K.innerHTML='<span class="warn">ASSISTANT OFFLINE.</span> Start PULSE with <b>python3 server.py</b> to use it.';return}
+ if(!st){K.innerHTML='<span class="warn">ASSISTANT OFFLINE.</span> Start God’s Eye with <b>python3 server.py</b> to use it.';return}
  PUB=!!st.public;if(st.server_credentials&&!KEY&&!st.public){K.innerHTML=`<b>● READY</b> · ${esc(st.model)} · SERVER CREDENTIALS`;return}
  if(KEY){K.innerHTML=`<b>● KEY SAVED</b> · ${esc(st.model)} <button class="mini" id="kclr" type="button" style="float:right">REMOVE KEY</button>`;K.querySelector('#kclr').onclick=()=>{KEY='';try{localStorage.removeItem('pulse_key')}catch(e){}drawKey()};return}
- K.innerHTML=`<span class="warn">ADD KEY</span> · ${st.public?(st.shared_daily?`<b>${st.shared_daily} free questions a day</b>, or use your own Claude API key for unlimited. `:'HI runs on your own Claude API key. ')+'Your key stays in this browser and is sent with each question only to pass it to Claude; the site never stores it. Get one at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.':'HI runs on your own Claude API key. It stays in this browser and is only sent to your local PULSE server.'}<input type="password" id="kin" placeholder="sk-ant-..." autocomplete="off" aria-label="Claude API key"><button class="pill" type="button" id="ksave">SAVE KEY</button>`;
+ K.innerHTML=`<span class="warn">ADD KEY</span> · ${st.public?(st.shared_daily?`<b>${st.shared_daily} free questions a day</b>, or use your own Claude API key for unlimited. `:'HI runs on your own Claude API key. ')+'Your key stays in this browser and is sent with each question only to pass it to Claude; the site never stores it. Get one at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.':'HI runs on your own Claude API key. It stays in this browser and is only sent to your local God’s Eye server.'}<input type="password" id="kin" placeholder="sk-ant-..." autocomplete="off" aria-label="Claude API key"><button class="pill" type="button" id="ksave">SAVE KEY</button>`;
  K.querySelector('#ksave').onclick=()=>{const v=K.querySelector('#kin').value.trim();if(!v)return;KEY=v;try{localStorage.setItem('pulse_key',v)}catch(e){}drawKey()};
 }
 drawKey();
@@ -1783,7 +1784,7 @@ async function ask(text){
   for(let turn=0;turn<12;turn++){
    let r,js;
    try{r=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json',...(KEY?{'X-Pulse-Key':KEY}:{})},body:JSON.stringify({messages:HIST})});js=await r.json()}
-   catch(e){throw new Error('Cannot reach the local PULSE server. Is server.py running?')}
+   catch(e){throw new Error('Cannot reach the local God’s Eye server. Is server.py running?')}
    if(!r.ok){if(js.error==='no_key'){KEY='';try{localStorage.removeItem('pulse_key')}catch(e){}drawKey()}throw new Error(js.message||('Error '+r.status))}
    wait.remove();
    HIST.push({role:'assistant',content:js.content});

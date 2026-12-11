@@ -1,8 +1,8 @@
-# PULSE: global health radar
+# GOD’S EYE: global health radar
 
 **A live map of what threatens human health right now: outbreaks, early pandemic signals, strained hospitals, medicine shortages, disasters, heat and air pollution. Plus 34,000 live public cameras, flights, ships and satellites. All from free, public data.**
 
-![PULSE demo: live counts, live camera walls in the USA, Norway and London, flights over the Strait of Hormuz, Nipah early warning, hospital strain, Area 51](docs/demo.gif)
+![God’s Eye demo: live counts, live camera walls in the USA, Norway and London, flights over the Strait of Hormuz, Nipah early warning, hospital strain, Area 51](docs/demo.gif)
 
 🎬 [Watch the sharper video (MP4)](docs/demo.mp4)
 
@@ -30,8 +30,8 @@ Everything is labelled with its source and how fresh it is. Early-warning items 
 ## Run it yourself (personal or non-commercial use)
 
 ```bash
-git clone https://github.com/anthoniooladimeji11-coder/pulse-health-radar.git
-cd pulse-health-radar
+git clone https://github.com/anthoniooladimeji11-coder/gods-eye.git
+cd gods-eye
 pip install -r requirements.txt
 python3 server.py
 ```
@@ -47,8 +47,8 @@ For the HI assistant, paste a [Claude API key](https://console.anthropic.com) in
 **Anywhere with Docker:**
 
 ```bash
-docker build -t pulse .
-docker run -p 8765:8765 pulse
+docker build -t gods-eye .
+docker run -p 8765:8765 gods-eye
 ```
 
 ### Public mode (`PULSE_PUBLIC=1`, already on in Docker and Render)
@@ -71,7 +71,7 @@ Each source keeps its own license and terms. Cameras are official public feeds, 
 
 ## Not medical advice
 
-PULSE combines public data automatically and can be wrong, late or incomplete. For decisions about health, travel or safety, check with WHO, your national public-health agency or a doctor.
+God’s Eye combines public data automatically and can be wrong, late or incomplete. For decisions about health, travel or safety, check with WHO, your national public-health agency or a doctor.
 
 ## License
 
