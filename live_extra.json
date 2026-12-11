@@ -1,0 +1,917 @@
+{
+"note": "Official road-authority video streams (Statens vegvesen NLOD; Hessen Mobil). List from github.com/william-ricchiuti/Live-Environment-Streams v4, URLs on the agencies' own servers.",
+"streams": [
+{
+"url": "https://kamera.vegvesen.no/public/1029002_1/manifest.m3u8",
+"name": "NO - Agder - Fidjane mot Kristiansand (E39)",
+"lat": 58.141163,
+"lng": 7.939882,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000858_1/manifest.m3u8",
+"name": "NO - Agder - Varoddbrua mot Kristansand (E18)",
+"lat": 58.160896,
+"lng": 8.059471,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001091_1/manifest.m3u8",
+"name": "NO - Akershus - Bj\u00f8rum mot Sandvika (E16)",
+"lat": 59.939003,
+"lng": 10.425091,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0229018_1/manifest.m3u8",
+"name": "NO - Akershus - Djupdalen mot Skedsmo (E6)",
+"lat": 59.96208,
+"lng": 10.97496,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0229019_1/manifest.m3u8",
+"name": "NO - Akershus - Gardermoen mot Gardermoen (E16)",
+"lat": 60.167717,
+"lng": 11.115506,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0229009_1/manifest.m3u8",
+"name": "NO - Akershus - Sandvika \u00f8st mot Drammen (E18)",
+"lat": 59.89262,
+"lng": 10.539927,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0229002_1/manifest.m3u8",
+"name": "NO - Akershus - Sonsveien mot MOT MOSS (E6)",
+"lat": 59.51764,
+"lng": 10.725304,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0629020_2/manifest.m3u8",
+"name": "NO - Buskerud - Bj\u00f8berg bom mot Gol (R52)",
+"lat": 60.929855,
+"lng": 8.19875,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0629020_1/manifest.m3u8",
+"name": "NO - Buskerud - Bj\u00f8berg bom mot L\u00e6rdal (R52)",
+"lat": 60.929855,
+"lng": 8.19875,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0629021_2/manifest.m3u8",
+"name": "NO - Buskerud - Haugast\u00f8l mot Leiro (R7)",
+"lat": 60.51236,
+"lng": 7.85201,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0629001_1/manifest.m3u8",
+"name": "NO - Buskerud - Lierskogen mot Oslo (E18)",
+"lat": 59.819313,
+"lng": 10.337579,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001092_1/manifest.m3u8",
+"name": "NO - Buskerud - Skaret mot Sandvika (E16)",
+"lat": 59.977222,
+"lng": 10.324268,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000937_1/manifest.m3u8",
+"name": "NO - Finnmark - Aidejavri mot Finland (E45)",
+"lat": 68.75093,
+"lng": 23.306633,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/2000065_1/manifest.m3u8",
+"name": "NO - Finnmark - Aisaroaivi mot Sennalandet (E6)",
+"lat": 70.27835,
+"lng": 24.10096,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/2000063_1/manifest.m3u8",
+"name": "NO - Finnmark - Gednje mot Br\u00f8ytestasjon (F890)",
+"lat": 70.52986,
+"lng": 29.093607,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000958_1/manifest.m3u8",
+"name": "NO - Finnmark - Hopseidet mot Bekkarfjord (F888)",
+"lat": 70.7998,
+"lng": 27.71629,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001093_1/manifest.m3u8",
+"name": "NO - Finnmark - Storfjelltunnelen mot Tunnel \u00f8st Nyvoll (F8830)",
+"lat": 70.22452,
+"lng": 23.30343,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000992_1/manifest.m3u8",
+"name": "NO - Finnmark - Vads\u00f8 Vest mot Vads\u00f8 (E75)",
+"lat": 70.07822,
+"lng": 29.720585,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001089_2/manifest.m3u8",
+"name": "NO - Finnmark - \u00d8vre Alta Bru 2 mot Mot Alta elva (F7990)",
+"lat": 69.933464,
+"lng": 23.269295,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001041_1/manifest.m3u8",
+"name": "NO - Finnmark - \u00d8vre Alta Bru mot Altaelva (F7990)",
+"lat": 69.93213,
+"lng": 23.263498,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0429005_1/manifest.m3u8",
+"name": "NO - Innlandet - Ebru mot L\u00f8ten (R3)",
+"lat": 60.85675,
+"lng": 11.400306,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0429022_1/manifest.m3u8",
+"name": "NO - Innlandet - Kolomoen bru mot L\u00f8ten (R3)",
+"lat": 60.70341,
+"lng": 11.27307,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0429022_2/manifest.m3u8",
+"name": "NO - Innlandet - Kolomoen bru mot Tangen (R3)",
+"lat": 60.70341,
+"lng": 11.27307,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001113_1/manifest.m3u8",
+"name": "NO - Innlandet - Midtskog mot \u00d8yer (E6)",
+"lat": 61.206898,
+"lng": 10.428403,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000445_1/manifest.m3u8",
+"name": "NO - Innlandet - Stabekken mot Romedal (R3)",
+"lat": 60.81621,
+"lng": 11.28534,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000953_1/manifest.m3u8",
+"name": "NO - Innlandet - Tyinkrysset mot Vang (E16)",
+"lat": 61.204124,
+"lng": 8.23475,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0429001_1/manifest.m3u8",
+"name": "NO - Innlandet - Vien mot Brumunddal (E6)",
+"lat": 60.81079,
+"lng": 11.102932,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0529004_1/manifest.m3u8",
+"name": "NO - Innlandet - Vingnes mot Lillehammer (E6)",
+"lat": 61.107994,
+"lng": 10.442569,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000942_1/manifest.m3u8",
+"name": "NO - Nordland - Bjerkvik s\u00f8r mot Narvik (E6)",
+"lat": 68.53642,
+"lng": 17.572805,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001087_1/manifest.m3u8",
+"name": "NO - Nordland - For\u00f8ya ferjekai mot Es\u00f8ya (F17)",
+"lat": 66.738655,
+"lng": 13.514091,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000886_1/manifest.m3u8",
+"name": "NO - Nordland - Leirvik mot Tr\u00e6ldal (E10)",
+"lat": 68.47713,
+"lng": 17.564514,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000885_1/manifest.m3u8",
+"name": "NO - Nordland - Seines mot Bjerkvik (E6)",
+"lat": 68.50187,
+"lng": 17.544641,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1829016_2/manifest.m3u8",
+"name": "NO - Nordland - Skitdalsh\u00f8gda mot Riksgrensen (E10)",
+"lat": 68.516235,
+"lng": 17.871325,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000597_1/manifest.m3u8",
+"name": "NO - Nordland - Tr\u00e6ldal mot Bj\u00f8rnfjell (E10)",
+"lat": 68.471596,
+"lng": 17.655525,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000893_1/manifest.m3u8",
+"name": "NO - Nordland - T\u00f8mmerbakkmyra mot Narvik (E6)",
+"lat": 68.474174,
+"lng": 17.489788,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000066_2/manifest.m3u8",
+"name": "NO - Nordland - \u00d8yjord mot Bjerkvik (E6)",
+"lat": 68.46841,
+"lng": 17.482115,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0329007_1/manifest.m3u8",
+"name": "NO - Oslo - Fiskevollbukta mot Oslo sentrum (E18)",
+"lat": 59.841663,
+"lng": 10.77669,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0329031_1/manifest.m3u8",
+"name": "NO - Oslo - Sandstuveien (E6)",
+"lat": 59.887856,
+"lng": 10.807426,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0329034_1/manifest.m3u8",
+"name": "NO - Oslo - Ullev\u00e5l mot T\u00e5sen (R150)",
+"lat": 59.94821,
+"lng": 10.726195,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129037_2/manifest.m3u8",
+"name": "NO - Rogaland - Arsv\u00e5gen ferjekai mot Aksdal (E39)",
+"lat": 59.17073,
+"lng": 5.450403,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129037_1/manifest.m3u8",
+"name": "NO - Rogaland - Arsv\u00e5gen ferjekai mot ferjekai (E39)",
+"lat": 59.17073,
+"lng": 5.450403,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129003_1/manifest.m3u8",
+"name": "NO - Rogaland - Finnestad mot Mekjarvik (E39)",
+"lat": 58.990917,
+"lng": 5.654279,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129024_2/manifest.m3u8",
+"name": "NO - Rogaland - Forus mot Sandnes (E39)",
+"lat": 58.88421,
+"lng": 5.718267,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129024_1/manifest.m3u8",
+"name": "NO - Rogaland - Forus mot Stavanger (E39)",
+"lat": 58.88421,
+"lng": 5.718267,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129027_2/manifest.m3u8",
+"name": "NO - Rogaland - Harestad mot Stavanger (E39)",
+"lat": 59.0126,
+"lng": 5.635277,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129038_1/manifest.m3u8",
+"name": "NO - Rogaland - Kiellandsmyra mot Sandnes (E39)",
+"lat": 58.95924,
+"lng": 5.722374,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129038_2/manifest.m3u8",
+"name": "NO - Rogaland - Kiellandsmyra mot Sentrum (E39)",
+"lat": 58.95924,
+"lng": 5.722374,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129036_1/manifest.m3u8",
+"name": "NO - Rogaland - Mortavika ferjekai mot Kaien (E39)",
+"lat": 59.137184,
+"lng": 5.591831,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129034_1/manifest.m3u8",
+"name": "NO - Rogaland - S\u00f8mmev\u00e5gen mot Tananger (R509)",
+"lat": 58.89572,
+"lng": 5.639629,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1129033_2/manifest.m3u8",
+"name": "NO - Rogaland - Vaulekrossen mot Sandnes (E39)",
+"lat": 58.765564,
+"lng": 5.881343,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000965_1/manifest.m3u8",
+"name": "NO - Telemark - Kj\u00f8rbekk mot Porsgrunn (R36)",
+"lat": 59.175022,
+"lng": 9.628406,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000892_1/manifest.m3u8",
+"name": "NO - Troms - Blomjoten mot Harstad (R83)",
+"lat": 68.70614,
+"lng": 16.52122,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1900098_1/manifest.m3u8",
+"name": "NO - Troms - Breivika mot Troms\u00f8sundtunnelen (E8)",
+"lat": 69.68012,
+"lng": 18.986784,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001005_1/manifest.m3u8",
+"name": "NO - Troms - Didnojohka mot Finland (E8)",
+"lat": 69.18467,
+"lng": 20.748327,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000996_1/manifest.m3u8",
+"name": "NO - Troms - Gardeborri \u00f8vre mot Skibotn (E8)",
+"lat": 69.17881,
+"lng": 20.745132,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1900163_1/manifest.m3u8",
+"name": "NO - Troms - Gratangsfjellet mot Bjerkvik (E6)",
+"lat": 68.675476,
+"lng": 17.905396,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001078_1/manifest.m3u8",
+"name": "NO - Troms - Langneset mot Kanebogen (R83)",
+"lat": 68.78229,
+"lng": 16.5499,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000153_1/manifest.m3u8",
+"name": "NO - Troms - Lullemoen mot Finland (E8)",
+"lat": 69.313515,
+"lng": 20.385342,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000153_2/manifest.m3u8",
+"name": "NO - Troms - Lullemoen mot Skibotn (E8)",
+"lat": 69.313515,
+"lng": 20.385342,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000448_2/manifest.m3u8",
+"name": "NO - Troms - Perskogen mot Skibotn (E8)",
+"lat": 69.16111,
+"lng": 20.750294,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000980_1/manifest.m3u8",
+"name": "NO - Troms - Sandstrand mot Tjeldsundet (F825)",
+"lat": 68.67778,
+"lng": 16.778124,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000988_1/manifest.m3u8",
+"name": "NO - Troms - Tjeldsundbrua vest mot Harstad (E10)",
+"lat": 68.630486,
+"lng": 16.565825,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1900184_2/manifest.m3u8",
+"name": "NO - Troms - Tjeldsundbrua \u00f8st mot Evenes (E10)",
+"lat": 68.62693,
+"lng": 16.592138,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000078_1/manifest.m3u8",
+"name": "NO - Troms - Tverrforbindelsen \u00f8st mot Breivika (E8)",
+"lat": 69.67677,
+"lng": 18.969225,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000078_2/manifest.m3u8",
+"name": "NO - Troms - Tverrforbindelsen \u00f8st mot Gi\u00e6verbukta (E8)",
+"lat": 69.67677,
+"lng": 18.969225,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1900185_1/manifest.m3u8",
+"name": "NO - Troms - \u00d8se mot Bjerkvik (E6)",
+"lat": 68.61817,
+"lng": 17.643028,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000158_2/manifest.m3u8",
+"name": "NO - Troms - \u00d8vre Helligskogen mot Finland (E8)",
+"lat": 69.19429,
+"lng": 20.730238,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1629012_1/manifest.m3u8",
+"name": "NO - Tr\u00f8ndelag - Langsvola mot R\u00f8ros (F705)",
+"lat": 62.87159,
+"lng": 11.807816,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1729007_1/manifest.m3u8",
+"name": "NO - Tr\u00f8ndelag - Me\u00e5dal mot Stj\u00f8rdal (E14)",
+"lat": 63.465324,
+"lng": 11.495702,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001153_1/manifest.m3u8",
+"name": "NO - Tr\u00f8ndelag - Tempevegen mot Tempe (K7440)",
+"lat": 63.402435,
+"lng": 10.395216,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0729007_1/manifest.m3u8",
+"name": "NO - Vestfold - Tveiten mot Drammen (E18)",
+"lat": 59.33084,
+"lng": 10.37879,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0729008_1/manifest.m3u8",
+"name": "NO - Vestfold - Undrumsdal mot Drammen (E18)",
+"lat": 59.374073,
+"lng": 10.377164,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429012_1/manifest.m3u8",
+"name": "NO - Vestland - Borlaugkrysset aust mot L\u00e6rdal (E16)",
+"lat": 61.073822,
+"lng": 7.956061,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000007_1/manifest.m3u8",
+"name": "NO - Vestland - Breist\u00f8len mot Borlaug (R52)",
+"lat": 61.026703,
+"lng": 8.032368,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429038_1/manifest.m3u8",
+"name": "NO - Vestland - Fatlaberget mot Sogndal (R13)",
+"lat": 61.17497,
+"lng": 6.884112,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000061_1/manifest.m3u8",
+"name": "NO - Vestland - Fj\u00f8sangerveien v/BKK mot sentrum (E39)",
+"lat": 60.37364,
+"lng": 5.339726,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229029_2/manifest.m3u8",
+"name": "NO - Vestland - Fj\u00f8sangerveien v/bom mot sentrum (E39)",
+"lat": 60.352905,
+"lng": 5.338359,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429025_1/manifest.m3u8",
+"name": "NO - Vestland - F\u00f8rde v/Brulandsvegen mot Skei (E39)",
+"lat": 61.44622,
+"lng": 5.889532,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429024_1/manifest.m3u8",
+"name": "NO - Vestland - F\u00f8rde v/Hafstad mot sentrum (E39)",
+"lat": 61.448044,
+"lng": 5.880384,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429016_1/manifest.m3u8",
+"name": "NO - Vestland - Honing bru mot Fagernes (E16)",
+"lat": 61.102116,
+"lng": 8.012723,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229030_1/manifest.m3u8",
+"name": "NO - Vestland - Indre Arna mot Arnanipatunnell (E16)",
+"lat": 60.42136,
+"lng": 5.460863,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429034_2/manifest.m3u8",
+"name": "NO - Vestland - Kaupanger mot Mannheller (R5)",
+"lat": 61.201843,
+"lng": 7.209588,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429034_1/manifest.m3u8",
+"name": "NO - Vestland - Kaupanger mot Sogndal (R5)",
+"lat": 61.201843,
+"lng": 7.209588,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229022_1/manifest.m3u8",
+"name": "NO - Vestland - Kl\u00f8vet mot R\u00f8ldal (E134)",
+"lat": 59.925064,
+"lng": 6.574166,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001079_1/manifest.m3u8",
+"name": "NO - Vestland - Knappskog mot Kolltveit (F561)",
+"lat": 60.37778,
+"lng": 5.056487,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229009_1/manifest.m3u8",
+"name": "NO - Vestland - Lagunen mot Flesland (R580)",
+"lat": 60.297375,
+"lng": 5.327244,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229009_2/manifest.m3u8",
+"name": "NO - Vestland - Lagunen mot sentrum (R580)",
+"lat": 60.297375,
+"lng": 5.327244,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229002_1/manifest.m3u8",
+"name": "NO - Vestland - L\u00e5tefoss mot Kl\u00f8vet (R13)",
+"lat": 59.94866,
+"lng": 6.583271,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429028_1/manifest.m3u8",
+"name": "NO - Vestland - Mannheller ferjekai mot Sogndal (R5)",
+"lat": 61.160374,
+"lng": 7.336778,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229047_1/manifest.m3u8",
+"name": "NO - Vestland - Midtl\u00e6ger mot R\u00f8ldal (E134)",
+"lat": 59.84023,
+"lng": 6.982517,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000064_1/manifest.m3u8",
+"name": "NO - Vestland - M\u00e5l\u00f8ybrua mot Nordfjordeid (R15)",
+"lat": 61.929146,
+"lng": 5.121845,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000005_1/manifest.m3u8",
+"name": "NO - Vestland - N\u00e6r\u00f8ydalen mot Aurland (E16)",
+"lat": 60.84415,
+"lng": 6.723663,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001083_1/manifest.m3u8",
+"name": "NO - Vestland - Oster\u00f8ybrua mot XE16 (F566)",
+"lat": 60.428753,
+"lng": 5.534416,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229024_1/manifest.m3u8",
+"name": "NO - Vestland - R\u00f8ldalstunnelen vest mot R\u00f8ldal (E134)",
+"lat": 59.86087,
+"lng": 6.695648,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000079_1/manifest.m3u8",
+"name": "NO - Vestland - R\u00f8neidsberget mot Gaupne (F55)",
+"lat": 61.38995,
+"lng": 7.287854,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229038_2/manifest.m3u8",
+"name": "NO - Vestland - Sotrabrua vest mot Bergen (R555)",
+"lat": 60.371918,
+"lng": 5.155559,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000806_1/manifest.m3u8",
+"name": "NO - Vestland - Trengereid mot Bergen (E16)",
+"lat": 60.42455,
+"lng": 5.625304,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000806_2/manifest.m3u8",
+"name": "NO - Vestland - Trengereid mot Voss (E16)",
+"lat": 60.42455,
+"lng": 5.625304,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000164_1/manifest.m3u8",
+"name": "NO - Vestland - Tylden mot Sogndal (R5)",
+"lat": 61.25019,
+"lng": 7.024602,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429037_1/manifest.m3u8",
+"name": "NO - Vestland - Utvikfjellet mot Stryn (F60)",
+"lat": 61.767117,
+"lng": 6.504249,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1429019_1/manifest.m3u8",
+"name": "NO - Vestland - Vikafjellet mot Vinje (R13)",
+"lat": 60.968834,
+"lng": 6.500896,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229013_2/manifest.m3u8",
+"name": "NO - Vestland - V\u00e5gsbotn mot Arna (E39)",
+"lat": 60.47682,
+"lng": 5.347573,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/1229013_1/manifest.m3u8",
+"name": "NO - Vestland - V\u00e5gsbotn mot Bergen (E39)",
+"lat": 60.47682,
+"lng": 5.347573,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3001013_1/manifest.m3u8",
+"name": "NO - \u00d8stfold - Ingedal mot Sarpsborg (E6)",
+"lat": 59.178253,
+"lng": 11.207491,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/0129003_1/manifest.m3u8",
+"name": "NO - \u00d8stfold - Karlshus mot Svinesund (E6)",
+"lat": 59.35029,
+"lng": 10.896918,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://kamera.vegvesen.no/public/3000995_1/manifest.m3u8",
+"name": "NO - \u00d8stfold - \u00d8rje grense mot \u00d8rje (E18)",
+"lat": 59.484814,
+"lng": 11.745612,
+"attribution": "Statens vegvesen (NLOD)",
+"type": "hls"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k3001.mp4",
+"name": "Germany - Hessen - A3 | Hanau",
+"lat": 50.059,
+"lng": 8.891083,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k45184.mp4",
+"name": "Germany - Hessen - A45 | Hanauer Kreuz",
+"lat": 50.144761,
+"lng": 8.994935,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k45180.mp4",
+"name": "Germany - Hessen - A45 | Langenselbolder Dreieck",
+"lat": 50.163532,
+"lng": 9.018134,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k5464.mp4",
+"name": "Germany - Hessen - A5 | Gr\u00fcnberg",
+"lat": 50.629826,
+"lng": 8.916738,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k5472.mp4",
+"name": "Germany - Hessen - A5 | Hegberg/Finkenwald",
+"lat": 50.639949,
+"lng": 8.965999,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k5480.mp4",
+"name": "Germany - Hessen - A5 | Homberg (Ohm)",
+"lat": 50.651696,
+"lng": 9.007597,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k66488.mp4",
+"name": "Germany - Hessen - A66 | Langenselbold",
+"lat": 50.171399,
+"lng": 9.040666,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+},
+{
+"url": "https://verkehrsservice.hessen.de/syncdata/video/k7466.mp4",
+"name": "Germany - Hessen - A7 | Helterbachtalbr\u00fccke",
+"lat": 51.131813,
+"lng": 9.473142,
+"attribution": "Hessen Mobil",
+"type": "mp4"
+}
+]
+}

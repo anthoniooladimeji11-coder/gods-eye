@@ -1,0 +1,77 @@
+# PULSE: open-source global health radar
+
+**A live map of what threatens human health right now: outbreaks, early pandemic signals, strained hospitals, medicine shortages, disasters, heat and air pollution. Plus 34,000 live public cameras, flights, ships and satellites. All from free, public data.**
+
+<!-- Record a 15-second screen capture (globe → Strait of Hormuz → early-warning panel), save it as docs/demo.gif, and it shows here. -->
+![PULSE demo](docs/demo.gif)
+
+**[▶ Open the live map](https://YOUR-DEPLOYED-URL)** · no install, no sign-up
+
+---
+
+## What it does
+
+| | |
+|---|---|
+| 📡 **Pandemic early warning** | Spikes in Wikipedia searches and news for ~30 dangerous diseases, plus "mystery illness" reports in English, French, Spanish and Portuguese. These signals often move before official reports. |
+| 🦠 **Outbreaks** | WHO Disease Outbreak News, CDC, ECDC, Africa CDC and Nigeria CDC on one map. |
+| ⚠ **Threat Index** | A 0–100 score per country combining outbreaks, disasters, heat, air, fires and a 7-day disease-weather outlook. Printable daily brief. |
+| 🏥 **Hospital strain** | What each country's hospitals face now against their beds, doctors, nurses and spending. |
+| ✈ **Import risk** | Which outbreaks could travel, by air route and live flights. |
+| 💊 **Medicine supply** | US and EU shortages, FDA recalls, UK alerts and WHO falsified-medicine alerts. |
+| 🌍 **Environment** | Air quality, heat, NASA fire detections, earthquakes, GDACS disasters and rain radar. |
+| 📹 **Live cameras** | About 34,000 government traffic cameras in 13 countries, with live video in the US, Norway and London. |
+| 🛰 **Tracking** | Live flights (OpenSky), ships (AIS), satellites (CelesTrak), with one-tap hotspots: Hormuz, Suez, Red Sea, Malacca, Panama, Area 51… |
+| ✨ **HI assistant** | Ask in plain words ("Is Nipah spreading?", "Which hospitals will be overwhelmed?"). It answers from the live data and moves the map. Runs on Claude. |
+
+Everything is labelled with its source and how fresh it is. Early-warning items are **signals to verify, not confirmed outbreaks**.
+
+## Run it yourself (1 minute)
+
+```bash
+git clone https://github.com/YOUR-NAME/pulse.git
+cd pulse
+pip install -r requirements.txt
+python3 server.py
+```
+
+Open http://localhost:8765. The first load gathers the feeds; give it a few seconds.
+
+For the HI assistant, paste a [Claude API key](https://console.anthropic.com) into its panel, or run `ant auth login`, or set `ANTHROPIC_API_KEY`.
+
+## Put it online
+
+**Render (easiest):** fork this repo → render.com → **New → Blueprint** → pick your fork. `render.yaml` sets everything up.
+
+**Anywhere with Docker:**
+
+```bash
+docker build -t pulse .
+docker run -p 8765:8765 pulse
+```
+
+### Public mode (`PULSE_PUBLIC=1`, already on in Docker and Render)
+
+| Setting | Default | What it does |
+|---|---|---|
+| `PULSE_SHARED_AI` | `0` | `1` lets visitors use HI on **your** `ANTHROPIC_API_KEY`, with daily limits. With `0`, visitors bring their own key. It's sent with each question to pass on to Claude and never stored. |
+| `PULSE_AI_DAILY` | `5` | Free HI questions per visitor per day |
+| `PULSE_AI_DAILY_TOTAL` | `200` | Free HI questions per day for the whole site |
+| `PULSE_RATE` | `240` | Data requests per visitor per minute |
+| `AISSTREAM_API_KEY` | none | Worldwide ships from [aisstream.io](https://aisstream.io). Without it, ships cover the Baltic only. |
+
+All upstream feeds are cached on the server, so 10,000 visitors cost the data providers about as much as one.
+
+## Data sources
+
+WHO · CDC · ECDC · Africa CDC · NCDC · openFDA · EMA · MHRA · World Bank · Open-Meteo · NASA FIRMS · USGS · GDACS · RainViewer · OpenStreetMap · OpenSky Network · CelesTrak · Digitraffic · AISStream · Wikimedia pageviews · Google News · public traffic-camera feeds from US state DOTs, TfL, Statens vegvesen, Hessen Mobil and others ([Live-Environment-Streams](https://github.com/william-ricchiuti/Live-Environment-Streams)).
+
+Each source keeps its own license and terms. Cameras are official public feeds, loaded directly from the agency.
+
+## Not medical advice
+
+PULSE combines public data automatically and can be wrong, late or incomplete. For decisions about health, travel or safety, check with WHO, your national public-health agency or a doctor.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

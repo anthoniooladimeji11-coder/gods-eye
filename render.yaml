@@ -1,0 +1,16 @@
+# One-click deploy on Render (render.com): New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: pulse
+    runtime: docker
+    plan: starter        # the free plan sleeps when idle, so the first visitor waits ~1 min
+    healthCheckPath: /api/status
+    envVars:
+      - key: PULSE_PUBLIC
+        value: "1"
+      - key: PULSE_SHARED_AI      # "1" lets visitors ask HI on your key, limited per day
+        value: "0"
+      - key: ANTHROPIC_API_KEY    # only needed if PULSE_SHARED_AI=1
+        sync: false
+      - key: AISSTREAM_API_KEY    # optional: worldwide ships
+        sync: false
