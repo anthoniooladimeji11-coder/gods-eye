@@ -26,7 +26,7 @@
 
 Everything is labelled with its source and how fresh it is. Early-warning items are **signals to verify, not confirmed outbreaks**.
 
-## Run it locally (maintainers)
+## Run it yourself (personal or non-commercial use)
 
 ```bash
 git clone https://github.com/anthoniooladimeji11-coder/pulse-health-radar.git
@@ -74,4 +74,7 @@ PULSE combines public data automatically and can be wrong, late or incomplete. F
 
 ## License
 
-Proprietary. All rights reserved. See [LICENSE](LICENSE).
+**Source-available, not open source:** [PolyForm Noncommercial 1.0.0](LICENSE).
+
+- ✅ Free to read, run, change and share for **personal, research, education, charity or government** use.
+- ❌ **Commercial use** (selling it, running it as a paid or ad-funded service, using it inside a business) needs a separate license. Open an issue to ask.
