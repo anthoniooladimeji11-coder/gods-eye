@@ -3,7 +3,7 @@ services:
   - type: web
     name: pulse
     runtime: docker
-    plan: starter        # the free plan sleeps when idle, so the first visitor waits ~1 min
+    plan: free           # change to "starter" (~$7/mo) to stay awake; free sleeps when idle (~1 min wake-up)
     healthCheckPath: /api/status
     envVars:
       - key: PULSE_PUBLIC
