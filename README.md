@@ -1,4 +1,4 @@
-# PULSE: open-source global health radar
+# PULSE: global health radar
 
 **A live map of what threatens human health right now: outbreaks, early pandemic signals, strained hospitals, medicine shortages, disasters, heat and air pollution. Plus 34,000 live public cameras, flights, ships and satellites. All from free, public data.**
 
@@ -6,8 +6,6 @@
 ![PULSE demo](docs/demo.gif)
 
 **[▶ Open the live map: pulse-jq5g.onrender.com](https://pulse-jq5g.onrender.com)** · no install, no sign-up (free hosting: if nobody has visited for a while, give it ~1 minute to wake up)
-
-[Deploy your own copy in one click](https://render.com/deploy?repo=https://github.com/anthoniooladimeji11-coder/pulse-health-radar)
 
 ---
 
@@ -28,7 +26,7 @@
 
 Everything is labelled with its source and how fresh it is. Early-warning items are **signals to verify, not confirmed outbreaks**.
 
-## Run it yourself (1 minute)
+## Run it locally (maintainers)
 
 ```bash
 git clone https://github.com/anthoniooladimeji11-coder/pulse-health-radar.git
@@ -43,7 +41,7 @@ For the HI assistant, paste a [Claude API key](https://console.anthropic.com) in
 
 ## Put it online
 
-**Render (easiest):** click [Deploy to Render](https://render.com/deploy?repo=https://github.com/anthoniooladimeji11-coder/pulse-health-radar), or on render.com choose **New → Blueprint** and pick this repo. `render.yaml` sets everything up.
+**Render:** the `pulse` service deploys this repo's `main` branch (`render.yaml`). In the Render dashboard, use **Manual Deploy → Deploy latest commit** after pushing.
 
 **Anywhere with Docker:**
 
@@ -76,4 +74,4 @@ PULSE combines public data automatically and can be wrong, late or incomplete. F
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Proprietary. All rights reserved. See [LICENSE](LICENSE).
